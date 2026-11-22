@@ -27,15 +27,6 @@ Use the table below to record each iteration as you tune features, thresholds, o
 2. **Feature Ablation**: Check whether removing any of the 5 interaction/ratio features improves or hurts cross-validation LogLoss.
 3. **Probability Calibration**: Compare raw blended probabilities against calibrated probabilities if deploying decision cutoffs.
 
-=== ABLATION TABLE ===
-              experiment     dropped_feature  n_features  roc_auc  logloss  f1_at_050  acc_at_050  delta_roc_auc  delta_logloss
- ALL_FEATURES (Baseline)                None          13 0.786053 0.095353   0.027778    0.980000       0.000000       0.000000
-     DROP_pulse_pressure      pulse_pressure          12 0.779129 0.096126   0.027397    0.979714      -0.006924       0.000773
-       DROP_map_pressure        map_pressure          12 0.788672 0.095059   0.027027    0.979429       0.002618      -0.000294
-    DROP_metabolic_index     metabolic_index          12 0.791080 0.095523   0.027397    0.979714       0.005026       0.000170
-DROP_cardio_strain_index cardio_strain_index          12 0.782857 0.096599   0.027397    0.979714      -0.003197       0.001246
-        DROP_age_x_hba1c         age_x_hba1c          12 0.787570 0.095188   0.000000    0.979714       0.001517      -0.000165
-
 # Experiments Log
 
 ## Overview

@@ -57,3 +57,6 @@ This page tracks model iterations, 5-fold cross-validation metrics, feature abla
 ## 3. Threshold Tuning & Class Imbalance Findings
 * **Dataset Positives (`high_risk_flag = 1`):** `68` out of `3500` (`1.94%`)
 * **Best F1 Threshold (`0.10–0.90` grid):** `0.10` → `F1 = 0.1705`, `Precision = 0.1803`, `Recall = 0.
+## 4. Low-Threshold Sweep (`0.005–0.50`)
+* **Best F1 Threshold:** `{'threshold': 0.0437, 'f1': 0.2412, 'precision': 0.1832, 'recall': 0.3529, 'accuracy': 0.9569}`
+* **Screening Threshold (`Recall >= 0.85`):** `None`

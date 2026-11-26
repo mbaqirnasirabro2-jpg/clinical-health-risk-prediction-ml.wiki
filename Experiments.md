@@ -60,3 +60,9 @@ This page tracks model iterations, 5-fold cross-validation metrics, feature abla
 ## 4. Low-Threshold Sweep (`0.005–0.50`)
 * **Best F1 Threshold:** `{'threshold': 0.0437, 'f1': 0.2412, 'precision': 0.1832, 'recall': 0.3529, 'accuracy': 0.9569}`
 * **Screening Threshold (`Recall >= 0.85`):** `None`
+
+## 5. Feature Selection, Class Weighting & Probability Calibration (5-Fold OOF)
+* **Baseline (14 Features, Unweighted):** `ROC-AUC = 0.8092`, `PR-AUC = 0.1247`, `LogLoss = 0.0851`, `Best F1 = 0.2625` (`th = 0.1063`, `Prec = 0.2283`, `Rec = 0.3088`)
+* **Feature-Selected (11 Features, Unweighted):** `ROC-AUC = 0.8043`, `PR-AUC = 0.1069`, `LogLoss = 0.0864`, `Best F1 = 0.2346` (`th = 0.0884`) — dropping noisy/engineered columns slightly reduced ranking on this split, showing all 14 features remain strong.
+* **14 Features + `scale_pos_weight` (Uncalibrated):** `ROC-AUC = 0.7902`, `PR-AUC = 0.1094`, `LogLoss = 0.1077`, `Brier = 0.0255`, `Best F1 = 0.2069` (`th = 0.2215`)
+* **14 Features + `scale_pos_weight` + Sigmoid Calibration:** `ROC-AUC = 0.7543`, `PR-AUC = 0.0779`, `LogLoss = 0.0869`, `Brier = 0.0186`, `Screening Recall >= 0.85`: `Recall = 0.8824` at `th = 0.01` (`Prec = 0.0297`) — improves probability calibration (`LogLoss` / `Brier`) at the cost of lower ranking metrics under a smaller calibration split.
